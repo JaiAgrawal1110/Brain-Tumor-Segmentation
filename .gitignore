@@ -1,0 +1,10 @@
+dataset/
+models/
+outputs/
+venv/
+__pycache__/
+*.h5
+*.pkl
+*.npy
+*.pth
+*.ipynb_checkpoints
