@@ -7,16 +7,17 @@ A production-quality deep learning system for automatic brain tumour segmentatio
 ## Table of Contents
 
 1. [Project Overview](#project-overview)
-2. [Architecture](#architecture)
-3. [Project Structure](#project-structure)
-4. [Dataset Setup](#dataset-setup)
-5. [Installation](#installation)
-6. [Training](#training)
-7. [Evaluation](#evaluation)
-8. [Prediction (Inference)](#prediction-inference)
-9. [Streamlit Web App](#streamlit-web-app)
-10. [Expected Outputs](#expected-outputs)
-11. [Troubleshooting](#troubleshooting)
+2. [Screenshots](#screenshots)
+3. [Architecture](#architecture)
+4. [Project Structure](#project-structure)
+5. [Dataset Setup](#dataset-setup)
+6. [Installation](#installation)
+7. [Training](#training)
+8. [Evaluation](#evaluation)
+9. [Prediction (Inference)](#prediction-inference)
+10. [Streamlit Web App](#streamlit-web-app)
+11. [Expected Outputs](#expected-outputs)
+12. [Troubleshooting](#troubleshooting)
 
 ---
 
@@ -42,17 +43,18 @@ This system uses the **U-Net** convolutional neural network — originally desig
 | ML utilities | scikit-learn, NumPy |
 
 ---
-## Results on BraTS2020
 
-| Metric | Score |
-|--------|-------|
-| Dataset | BraTS2020 — 19,000+ MRI slices |
-| Dice Score (F1) | **0.8452** |
-| IoU (Jaccard) | **0.7624** |
-| Pixel Accuracy | **0.9929** |
+## Screenshots
 
-> Trained on BraTS2020 multimodal MRI dataset. Dice Score of 0.8452 places this model 
-> in the upper performance band for U-Net based tumour segmentation on this benchmark.
+**App interface** — upload panel, adjustable segmentation threshold, overlay colour/opacity controls:
+
+![App Upload Interface](screenshots/app_upload_interface.png)
+
+**Segmentation results** — original MRI, probability heat-map, binary mask, and tumour overlay side by side, with one-click downloads:
+
+![Segmentation Results](screenshots/segmentation_results.png)
+
+---
 
 ## Architecture
 
@@ -115,6 +117,10 @@ brain_tumor_unet/
 ├── app.py                  ← Streamlit web interface
 ├── requirements.txt        ← Python dependencies
 ├── README.md
+│
+├── screenshots/            ← README screenshots
+│   ├── app_upload_interface.png
+│   └── segmentation_results.png
 │
 ├── dataset/                ← Put your data here
 │   ├── images/             ← MRI scan files (.png / .jpg)
@@ -293,6 +299,8 @@ Opens in your browser at **http://localhost:8501**
 - One-click download for mask, overlay, and heat-map
 - Configurable overlay colour and opacity
 
+See the [Screenshots](#screenshots) section above for a preview of the interface.
+
 ---
 
 ## Expected Outputs
@@ -338,4 +346,4 @@ If you use this project in academic work, please cite the original U-Net paper:
 
 ---
 
-*Trained on BraTS2020. For academic use, please cite the U-Net paper above.*
+*Built as a final-year project demonstration using TensorFlow/Keras.*
